@@ -1,7 +1,8 @@
 /* Tokens: CV identity. Colour = the role of each step, the same everywhere on the page. */
 :root{
   --bg:#f6f8fa; --surface:#ffffff; --fg:#16212e; --muted:#5b6878; --line:#dde3ea;
-  --navy:#1a3a5c;   /* result / system (AI CV accent) */
+  --navy:#1a3a5c;   /* headings, system (AI CV accent) */
+  --result:#1a3a5c; /* result step */
   --gold:#8f6618;   /* person approves (Operations CV accent #b8862d, darkened for text contrast) */
   --gold-fill:#b8862d;
   --ai:#3a66b8;     /* AI understands and drafts */
@@ -16,13 +17,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f151d; --surface:#161f2a; --fg:#e5eaf0; --muted:#9aa7b6; --line:#273445;
-  --navy:#8db4dc; --gold:#d9a94e; --gold-fill:#d9a94e; --ai:#82a5ea; --script:#4fc0b0; --input:#9aa5b3; --ok:#4fc0b0; --bad:#ec8a73;
+  --navy:#8db4dc; --result:#dfe6ee; --gold:#d9a94e; --gold-fill:#d9a94e; --ai:#82a5ea; --script:#4fc0b0; --input:#9aa5b3; --ok:#4fc0b0; --bad:#ec8a73;
   --tint-navy:#1b2a3b; --tint-gold:#2d2516; --tint-ai:#1b2640; --tint-script:#14302c; --tint-input:#1e2732; --tint-bad:#3a1f1a;
   --bubble-you:#22324a; --bubble-bot:#1c2733;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f151d; --surface:#161f2a; --fg:#e5eaf0; --muted:#9aa7b6; --line:#273445;
-  --navy:#8db4dc; --gold:#d9a94e; --gold-fill:#d9a94e; --ai:#82a5ea; --script:#4fc0b0; --input:#9aa5b3; --ok:#4fc0b0; --bad:#ec8a73;
+  --navy:#8db4dc; --result:#dfe6ee; --gold:#d9a94e; --gold-fill:#d9a94e; --ai:#82a5ea; --script:#4fc0b0; --input:#9aa5b3; --ok:#4fc0b0; --bad:#ec8a73;
   --tint-navy:#1b2a3b; --tint-gold:#2d2516; --tint-ai:#1b2640; --tint-script:#14302c; --tint-input:#1e2732; --tint-bad:#3a1f1a;
   --bubble-you:#22324a; --bubble-bot:#1c2733;
   color-scheme:dark}
@@ -57,7 +58,7 @@ section{display:grid;gap:22px;scroll-margin-top:16px}
 
 /* role helpers */
 .r-input{--c:var(--input);--t:var(--tint-input)} .r-ai{--c:var(--ai);--t:var(--tint-ai)} .r-script{--c:var(--script);--t:var(--tint-script)}
-.r-person{--c:var(--gold);--t:var(--tint-gold)} .r-result{--c:var(--navy);--t:var(--tint-navy)}
+.r-person{--c:var(--gold);--t:var(--tint-gold)} .r-result{--c:var(--result);--t:var(--tint-navy)}
 
 /* cards */
 .case{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:22px;min-width:0;align-content:start}

@@ -39,14 +39,17 @@ const cases = [
   <h1>Oleh Voytovych</h1>
   <p class="headline">AI Automation &amp; Business Process Lead</p>
   <p class="contact"><a href="https://www.linkedin.com/in/oleh-voytovych-06958459" rel="noopener">LinkedIn</a> · <a href="mailto:oleh.voytovych@gmail.com">oleh.voytovych@gmail.com</a></p>
-  <p class="lead intro">Systems I designed and built by directing AI coding agents, and run today. Each one is shown as a flow in the same colours, so you can see where AI works, where scripts check and where a person decides.</p>
-  <ul class="legend" aria-label="Colour key">
-    <li class="r-input"><i class="sw"></i>Input</li>
-    <li class="r-ai"><i class="sw"></i>AI understands and drafts</li>
-    <li class="r-script"><i class="sw"></i>Script checks facts and limits</li>
-    <li class="r-person"><i class="sw round"></i>Person approves</li>
-    <li class="r-result"><i class="sw"></i>Result</li>
-  </ul>
+  <p class="lead intro">Systems I designed and built by directing AI coding agents, and run today. Each one is shown as a flow, with the same shapes and colours for every step:</p>
+  <ol class="key" aria-label="How to read the flows">
+    <li class="r-input"><span class="kd"><Icon name="chat" size={15} /></span>Input</li>
+    <li class="r-ai"><span class="kd"><Icon name="spark" size={15} /></span>AI drafts</li>
+    <li class="r-script"><span class="kd"><Icon name="check" size={15} /></span>Script checks</li>
+    <li class="r-person"><span class="kd"><Icon name="person" size={15} /></span>Person approves</li>
+    <li class="r-result"><span class="kd"><Icon name="db" size={15} /></span>Result</li>
+  </ol>
+  <button class="theme" type="button" data-theme-toggle aria-label="Switch to dark theme" hidden>
+    <span class="i-moon"><Icon name="moon" size={20} /></span><span class="i-sun"><Icon name="sun" size={20} /></span>
+  </button>
 </header>
 
 <main id="main" class="wrap">
@@ -293,10 +296,20 @@ const cases = [
 .headline{font-weight:700;color:var(--navy);font-size:15px;text-transform:uppercase;letter-spacing:.02em}
 .contact{font-size:16px}
 .intro{color:var(--muted)}
-.legend{list-style:none;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:10px 18px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.legend li{display:inline-flex;align-items:center;gap:8px;font-size:15px}
-.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none;background:var(--c)}
-.sw.round{border-radius:50%}
+.top{position:relative}
+.key{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;font-size:14px;font-weight:600}
+.key li{display:inline-flex;align-items:center;gap:6px;color:var(--fg)}
+.key li:not(:last-child)::after{content:"→";color:var(--muted);font-weight:400;margin:0 4px 0 2px}
+.kd{width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--c);background:var(--t);color:var(--c);border-radius:7px;flex:none}
+.key .r-ai .kd{border-radius:9px 9px 9px 3px}
+.key .r-person .kd{border-radius:50%}
+.key .r-result .kd{background:var(--c);color:var(--bg)}
+.theme{position:absolute;top:16px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);display:grid;place-items:center;padding:0}
+.theme[hidden]{display:none}
+.theme:hover{border-color:var(--navy)}
+.i-sun{display:none}
+:global(:root[data-theme="dark"]) .i-sun{display:block}
+:global(:root[data-theme="dark"]) .i-moon{display:none}
 main.wrap{gap:72px}
 .summary-text{display:grid;gap:12px}
 .ba{display:grid}
@@ -346,5 +359,22 @@ main.wrap{gap:72px}
       });
     }, { threshold: 0.35 });
     io.observe(ba);
+  }
+</script>
+
+<script>
+  // Theme toggle: starts from the device setting; the choice is remembered (Base.astro applies it before paint).
+  const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (btn) {
+    const root = document.documentElement;
+    const current = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const label = () => { const dark = current() === 'dark'; btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); btn.setAttribute('aria-pressed', String(dark)); };
+    if (!root.dataset.theme) root.dataset.theme = current();
+    btn.hidden = false; label();
+    btn.addEventListener('click', () => {
+      root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      label();
+    });
   }
 </script>
