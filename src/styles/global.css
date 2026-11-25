@@ -1,0 +1,76 @@
+/* Tokens: CV identity. Colour = the role of each step, the same everywhere on the page. */
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --fg:#16212e; --muted:#5b6878; --line:#dde3ea;
+  --navy:#1a3a5c;   /* result / system (AI CV accent) */
+  --gold:#8f6618;   /* person approves (Operations CV accent #b8862d, darkened for text contrast) */
+  --gold-fill:#b8862d;
+  --ai:#3a66b8;     /* AI understands and drafts */
+  --script:#1a7a6d; /* script checks facts and limits */
+  --input:#687384;  /* input / trigger */
+  --ok:#1a7a6d; --bad:#b4442f;
+  --tint-navy:#e8eef5; --tint-gold:#f7efe0; --tint-ai:#e9effa; --tint-script:#e3f2ef; --tint-input:#eef0f3; --tint-bad:#f8e6e2;
+  --bubble-you:#e3ecf9; --bubble-bot:#ffffff;
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151d; --surface:#161f2a; --fg:#e5eaf0; --muted:#9aa7b6; --line:#273445;
+  --navy:#8db4dc; --gold:#d9a94e; --gold-fill:#d9a94e; --ai:#82a5ea; --script:#4fc0b0; --input:#9aa5b3; --ok:#4fc0b0; --bad:#ec8a73;
+  --tint-navy:#1b2a3b; --tint-gold:#2d2516; --tint-ai:#1b2640; --tint-script:#14302c; --tint-input:#1e2732; --tint-bad:#3a1f1a;
+  --bubble-you:#22324a; --bubble-bot:#1c2733;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151d; --surface:#161f2a; --fg:#e5eaf0; --muted:#9aa7b6; --line:#273445;
+  --navy:#8db4dc; --gold:#d9a94e; --gold-fill:#d9a94e; --ai:#82a5ea; --script:#4fc0b0; --input:#9aa5b3; --ok:#4fc0b0; --bad:#ec8a73;
+  --tint-navy:#1b2a3b; --tint-gold:#2d2516; --tint-ai:#1b2640; --tint-script:#14302c; --tint-input:#1e2732; --tint-bad:#3a1f1a;
+  --bubble-you:#22324a; --bubble-bot:#1c2733;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;
+  font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ai)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:10}
+.wrap{max-width:920px;margin:0 auto;display:grid;gap:64px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(24px,3.6vw,32px)}
+h3{font-size:19px;font-family:var(--body);font-weight:700;color:var(--fg)}
+p{margin:0}
+ul{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:6px}
+section{display:grid;gap:22px;scroll-margin-top:16px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lead{max-width:66ch}
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--tint-navy);color:var(--navy)}
+.chip.poc{background:var(--tint-gold);color:var(--gold)}
+.tech{color:var(--muted)}
+
+/* role helpers */
+.r-input{--c:var(--input);--t:var(--tint-input)} .r-ai{--c:var(--ai);--t:var(--tint-ai)} .r-script{--c:var(--script);--t:var(--tint-script)}
+.r-person{--c:var(--gold);--t:var(--tint-gold)} .r-result{--c:var(--navy);--t:var(--tint-navy)}
+
+/* cards */
+.case{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:22px;min-width:0;align-content:start}
+.case-head{display:grid;gap:10px}
+.case-head p{max-width:68ch}
+.adapt{font-size:15px;color:var(--muted);display:grid;gap:4px}
+.adapt b{color:var(--fg)}
+.adapt ul{padding-left:18px;display:grid;gap:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:600}
+.btn.primary{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.btn[aria-pressed="true"]{background:var(--tint-bad);border-color:var(--bad);color:var(--bad)}
+.note{font-size:14px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}

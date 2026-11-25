@@ -1,0 +1,85 @@
+---
+// Document intake visual: a made-up invoice → the structured record → the totals check.
+// Reacts to the flow step via data-stage on the wrapper; "Try a mismatch" switches the total.
+---
+<div class="intake" data-stage="3" data-intake data-nofacts>
+  <div class="doc" role="img" aria-label="Sample invoice, made up: Example Supplier Ltd, invoice DEMO-0042, three lines, net 2,000.00, VAT 400.00, total 2,400.00 EUR">
+    <div class="dh"><div><b class="hl">Example Supplier Ltd</b><br />Tax ID <span class="hl">EX 000 111 222</span></div><div class="r">Invoice <span class="hl">DEMO-0042</span><br />To: <span class="hl">Demo Company AB</span></div></div>
+    <table>
+      <tr><td class="hl">Office chairs × 4</td><td>1,200.00</td></tr>
+      <tr><td class="hl">Desk lamps × 6</td><td>450.00</td></tr>
+      <tr><td class="hl">Delivery</td><td>350.00</td></tr>
+      <tr class="tot"><td>Net</td><td class="hl">2,000.00</td></tr>
+      <tr><td>VAT 20%</td><td class="hl">400.00</td></tr>
+      <tr class="tot"><td>Total EUR</td><td class="hl"><span class="only-ok">2,400.00</span><span class="only-bad">2,500.00</span></td></tr>
+    </table>
+    <div class="dn">IBAN <span class="hl">XX00 DEMO 0000 0000 0000</span></div>
+  </div>
+  <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6" /></svg></div>
+  <div class="record">
+    <div class="rh"><span>Invoice record</span><span>DEMO-0042</span></div>
+    <dl>
+      <dt>Supplier</dt><dd>Example Supplier Ltd</dd>
+      <dt>Supplier tax ID</dt><dd>EX 000 111 222</dd>
+      <dt>Buyer</dt><dd>Demo Company AB</dd>
+      <dt>IBAN</dt><dd>XX00 DEMO 0000 0000 0000</dd>
+      <dt>Line items</dt><dd>3</dd>
+      <dt>Net · VAT · Total</dt><dd>2,000.00 · 400.00 · <span class="only-ok">2,400.00</span><span class="only-bad">2,500.00</span></dd>
+    </dl>
+    <div class="check">
+      <div class="ln"><span>Lines 1,200 + 450 + 350 = 2,000.00</span><span class="ok">✓ net</span></div>
+      <div class="ln"><span>Net + VAT = 2,400.00</span><span class="ok only-ok">✓ total</span><span class="bad only-bad">✗ total says 2,500.00</span></div>
+    </div>
+    <div class="verdict saved only-ok">✓ Saved</div>
+    <div class="verdict flag only-bad">⚑ Saved and marked “Check totals” for a person</div>
+  </div>
+</div>
+<div class="mm-row"><button class="btn" type="button" aria-pressed="false" data-mismatch hidden>Try a mismatch</button><span class="note">Sample document, made up.</span></div>
+
+<style>
+.intake{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:700px){.intake{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
+.doc{background:#fffdf8;color:#2a2a2a;border:1px solid #d9d4c7;border-radius:4px;padding:16px;font-size:13px;line-height:1.45;
+  box-shadow:0 1px 0 #e9e4d8,0 8px 18px -10px rgba(0,0,0,.25);transform:rotate(-1deg);font-variant-numeric:tabular-nums}
+.dh{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ddd;padding-bottom:6px;margin-bottom:8px}
+.dh b{font-size:15px}.dh .r{text-align:right}
+table{width:100%;border-collapse:collapse}
+td{padding:2px 0}td:last-child{text-align:right}
+.tot td{border-top:1px solid #ccc;font-weight:700}
+.dn{margin-top:8px;font-size:11px;color:#5f5a50}
+.hl{border-radius:3px;transition:background .4s, box-shadow .4s}
+[data-stage="1"] .hl,[data-stage="2"] .hl,[data-stage="3"] .hl{background:rgba(63,111,198,.13);box-shadow:0 0 0 2px rgba(63,111,198,.13)}
+.arrow{align-self:center;color:var(--ai)}
+.record{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px;font-variant-numeric:tabular-nums}
+.rh{padding:8px 12px;background:var(--tint-navy);color:var(--navy);font-weight:700;display:flex;justify-content:space-between}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+dt,dd{margin:0;padding:6px 12px;border-top:1px solid var(--line)}
+dt{color:var(--muted)}
+dd{text-align:right;overflow-wrap:anywhere;transition:opacity .4s}
+[data-stage="0"] dd{opacity:0}
+.check{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:4px;transition:opacity .4s}
+.ln{display:flex;justify-content:space-between;gap:10px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+[data-stage="0"] .check,[data-stage="1"] .check{opacity:0}
+.verdict{padding:10px 12px;font-weight:700;transition:opacity .4s}
+.verdict.saved{background:var(--tint-navy);color:var(--navy)}
+.verdict.flag{background:var(--tint-gold);color:var(--gold)}
+[data-stage="0"] .verdict,[data-stage="1"] .verdict,[data-stage="2"] .verdict{opacity:0}
+.intake:not(.mismatch) .only-bad,.intake.mismatch .only-ok{display:none}
+.mm-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn[hidden]{display:none}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-intake]').forEach((intake) => {
+    const btn = intake.parentElement!.querySelector<HTMLButtonElement>('[data-mismatch]');
+    if (!btn) return;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? 'Back to matching totals' : 'Try a mismatch';
+      intake.classList.toggle('mismatch', on);
+    });
+  });
+</script>

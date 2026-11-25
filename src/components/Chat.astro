@@ -1,0 +1,84 @@
+---
+// Chat replay. Every message is in the HTML (readable without JS); "Replay" plays them in order.
+// data-nofacts: figures inside replays are part of the exchange, not CV facts (see scripts/check-page.mjs).
+export interface Msg {
+  from: 'you' | 'bot';
+  html: string;          // message body (trusted, written by us)
+  time?: string;
+  kind?: 'voice' | 'audio' | 'status';
+  buttons?: string[];
+}
+interface Props { title: string; source: string; messages: Msg[]; app?: string }
+const { title, source, messages, app = 'Telegram' } = Astro.props;
+---
+<figure class="chat" data-chat data-nofacts>
+  <figcaption class="chat-head">
+    <span class="chat-title">{title}</span>
+    <span class="chat-src">{source}</span>
+  </figcaption>
+  <ol class="msgs" aria-label={`${app} conversation`}>
+    {messages.map((m) => (
+      <li class={`msg ${m.from} ${m.kind ?? ''}`}>
+        <span class="sr">{m.from === 'you' ? 'User:' : 'Bot:'}</span>
+        <div class="bubble">
+          <Fragment set:html={m.html} />
+          {m.time && <span class="time" aria-hidden="true">{m.time}</span>}
+        </div>
+        {m.buttons && (
+          <div class="kb" aria-label="Reply buttons">{m.buttons.map((b) => <span class="key">{b}</span>)}</div>
+        )}
+      </li>
+    ))}
+  </ol>
+  <div class="chat-ctl" hidden><button class="btn" type="button" data-replay>▶ Replay</button></div>
+</figure>
+
+<style>
+.chat{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;display:grid;min-width:0}
+.chat-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.chat-title{font-weight:700;font-size:15px}
+.chat-src{font-size:13px;color:var(--muted)}
+.msgs{list-style:none;margin:0;padding:14px;display:grid;gap:10px;max-height:640px;overflow:auto;overscroll-behavior:contain}
+.msg{display:grid;gap:6px;max-width:min(88%,560px);transition:opacity .35s, transform .35s}
+.msg.you{justify-self:end}
+.msg.hide{opacity:0;transform:translateY(8px)}
+.bubble{position:relative;padding:9px 12px 18px;border-radius:14px;font-size:15px;line-height:1.45;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.you .bubble{background:var(--bubble-you);border-bottom-right-radius:4px}
+.bot .bubble{background:var(--bubble-bot);border:1px solid var(--line);border-bottom-left-radius:4px}
+.status .bubble{color:var(--muted);font-style:italic}
+.bubble :global(p + p),.bubble :global(p + ol),.bubble :global(ol + p),.bubble :global(p + ul),.bubble :global(ul + p){margin-top:8px}
+.bubble :global(ol),.bubble :global(ul){padding-left:20px;margin:0}
+.bubble :global(.more){color:var(--muted);font-style:italic}
+.bubble :global(.ln){color:var(--ai)}
+.time{position:absolute;right:10px;bottom:3px;font-size:11px;color:var(--muted)}
+.kb{display:flex;flex-wrap:wrap;gap:4px}
+.key{min-width:44px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:13px;text-align:center}
+.chat-ctl{padding:0 14px 14px}
+.chat-ctl[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-chat]').forEach((chat) => {
+    const msgs = [...chat.querySelectorAll<HTMLElement>('.msg')];
+    const box = chat.querySelector<HTMLElement>('.msgs')!;
+    const ctl = chat.querySelector<HTMLElement>('.chat-ctl')!;
+    if (reduce) return;
+    ctl.hidden = false;
+    let timers: number[] = [];
+    chat.querySelector('[data-replay]')!.addEventListener('click', () => {
+      timers.forEach(clearTimeout); timers = [];
+      msgs.forEach((m) => m.classList.add('hide'));
+      box.scrollTop = 0;
+      let t = 300;
+      msgs.forEach((m) => {
+        timers.push(window.setTimeout(() => {
+          m.classList.remove('hide');
+          box.scrollTo({ top: m.offsetTop - box.offsetTop - 8, behavior: 'smooth' });
+        }, t));
+        t += m.classList.contains('you') ? 1300 : 1900;
+      });
+    });
+  });
+</script>

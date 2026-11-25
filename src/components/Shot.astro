@@ -1,0 +1,56 @@
+---
+// Screenshot with optional numbered hotspots. The explanations are an ordered list under the image,
+// so they read without JS; JS only links marker and list item (hover / tap highlights both).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+export interface Spot { x: number; y: number; text: string } // x, y in % of the image
+interface Props { src: ImageMetadata; alt: string; caption?: string; phone?: boolean; width?: number; spots?: Spot[] }
+const { src, alt, caption, phone = false, width = phone ? 390 : 1200, spots = [] } = Astro.props;
+---
+<figure class:list={['shot', { phone }]} data-shot={spots.length ? '' : undefined}>
+  <div class="frame-wrap">
+    <a href={src.src} class="frame" aria-label={`${alt} (full size)`}>
+      <Image src={src} alt={alt} width={width} widths={phone ? [390, 780] : [720, 1200, 1800]} sizes={phone ? '(max-width: 600px) 60vw, 240px' : '(max-width: 960px) 100vw, 880px'} format="webp" quality={78} loading="lazy" decoding="async" />
+    </a>
+    {spots.map((s, i) => (
+      <button type="button" data-nofacts class="spot" style={`left:${s.x}%;top:${s.y}%`} data-i={i} aria-label={`Point ${i + 1}: ${s.text}`}>{i + 1}</button>
+    ))}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+  {spots.length > 0 && (
+    <ol class="spots">{spots.map((s, i) => <li data-i={i}>{s.text}</li>)}</ol>
+  )}
+</figure>
+<style>
+.shot{margin:0;display:grid;gap:8px;min-width:0}
+.frame-wrap{position:relative}
+.frame{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.phone .frame-wrap{max-width:260px}
+.phone .frame{border-radius:22px;border-width:6px;border-color:var(--fg)}
+figcaption{font-size:14px;color:var(--muted)}
+.spot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--ai);color:#fff;
+  font-size:13px;font-weight:700;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);
+  animation:ping 2.4s ease-out 1s 2}
+.spot::after{content:"";position:absolute;inset:-9px}  /* 46px tap target */
+.spot.on{background:var(--navy);transform:translate(-50%,-50%) scale(1.15)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(58,102,184,.55)}100%{box-shadow:0 0 0 14px rgba(58,102,184,0)}}
+.spots{margin:0;padding:0 0 0 0;list-style:none;counter-reset:h;display:grid;gap:4px;font-size:15px}
+.spots li{counter-increment:h;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:4px 8px;border-radius:8px;transition:background .25s}
+.spots li::before{content:counter(h);width:22px;height:22px;border-radius:50%;background:var(--ai);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.spots li.on{background:var(--tint-ai)}
+@media (max-width:520px){.spot{width:24px;height:24px;font-size:12px}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-shot]').forEach((fig) => {
+    const marks = [...fig.querySelectorAll<HTMLElement>('.spot')];
+    const items = [...fig.querySelectorAll<HTMLElement>('.spots li')];
+    const set = (i: number | null) => [marks, items].forEach((l) => l.forEach((el, k) => el.classList.toggle('on', k === i)));
+    marks.forEach((m, i) => {
+      m.addEventListener('mouseenter', () => set(i));
+      m.addEventListener('focus', () => set(i));
+      m.addEventListener('click', () => { set(i); items[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    });
+    items.forEach((it, i) => it.addEventListener('mouseenter', () => set(i)));
+    fig.addEventListener('mouseleave', () => set(null));
+  });
+</script>

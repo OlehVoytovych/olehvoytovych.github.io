@@ -1,0 +1,21 @@
+---
+interface Props { id: string; title: string; depts: string[]; poc?: boolean; year?: string; site?: { href: string; label: string } }
+const { id, title, depts, poc = false, year, site } = Astro.props;
+---
+<article class="case" id={id} aria-labelledby={`${id}-h`}>
+  <div class="case-head">
+    <div class="chips">
+      {poc && <span class="chip poc">Proof of concept</span>}
+      {depts.map((d) => <span class="chip">{d}</span>)}
+      {year && <span class="chip yr" data-nofacts>{year}</span>}
+    </div>
+    <h3 id={`${id}-h`} class="case-title">{title}</h3>
+    <slot name="lead" />
+    {site && <p class="small"><a href={site.href} rel="noopener">{site.label}</a></p>}
+  </div>
+  <slot />
+</article>
+<style>
+.case-title{font-family:var(--display);color:var(--navy);font-size:clamp(22px,3vw,27px);font-weight:700}
+.yr{background:none;color:var(--muted);padding-left:2px}
+</style>

@@ -1,0 +1,3 @@
+# The page is noindex (meta tag). Crawling is allowed so AI tools can read it when someone pastes the link.
+User-agent: *
+Allow: /

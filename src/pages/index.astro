@@ -1,0 +1,350 @@
+---
+// Wording and figures: current AI Automation CV (CVs/), decisions in WEB_PROOF_PAGE_BRIEF.md 9.0.
+// Every figure outside [data-nofacts] must be in src/data/facts.mjs, once (checked after build).
+import Base from '../layouts/Base.astro';
+import Flow from '../components/Flow.astro';
+import Chat from '../components/Chat.astro';
+import Case from '../components/Case.astro';
+import Shot from '../components/Shot.astro';
+import Architecture from '../components/Architecture.astro';
+import Intake from '../components/Intake.astro';
+import Icon from '../components/Icon.astro';
+import { frontEnd, seniorQa, voice, agent, logHours } from '../data/replays';
+
+import tttWeek from '../assets/ttt/desktop_time-list.png';
+import tttApprovals from '../assets/ttt/desktop_approvals.png';
+import tttInvoices from '../assets/ttt/desktop_invoices.png';
+import tttReport from '../assets/ttt/desktop_report-financial.png';
+import tttPhoneApprovals from '../assets/ttt/mobile_approvals.png';
+import tttPhoneReport from '../assets/ttt/mobile_report-financial.png';
+import udDesktop from '../assets/ud/desktop_home.png';
+import udPhone from '../assets/ud/mobile_home.png';
+
+const updated = '25 November 2026';
+const cases = [
+  { href: '#timetotrack', dept: 'Operations · Finance', title: 'Time tracking, billing and invoicing platform' },
+  { href: '#log-hours', dept: 'Operations', title: 'Hours logged from Git and Jira in one sentence' },
+  { href: '#cv-pipeline', dept: 'Recruitment · Sales', title: 'Raw CV to a published, anonymised profile' },
+  { href: '#lab', dept: 'Company-wide', title: 'Company automation server' },
+  { href: '#intake', dept: 'Finance · Admin', title: 'Invoice photo to a checked record' },
+  { href: '#knowledge', dept: 'Recruitment · Sales · Management', title: 'Questions answered from market data, with sources' },
+  { href: '#voice', dept: 'Sales · Support · Field teams', title: 'Voice questions, spoken answers' },
+  { href: '#agent', dept: 'Procurement · Sales', title: 'AI agent inside an outside system, with approval' },
+];
+---
+<Base title="Oleh Voytovych · AI systems in production" description="Systems Oleh Voytovych designed and built by directing AI coding agents, shown as flows: where AI drafts, where scripts check, where a person approves.">
+<div class="wrap">
+
+<header class="top">
+  <h1>Oleh Voytovych</h1>
+  <p class="headline">AI Automation &amp; Business Process Lead</p>
+  <p class="contact"><a href="https://www.linkedin.com/in/oleh-voytovych-06958459" rel="noopener">LinkedIn</a> · <a href="mailto:oleh.voytovych@gmail.com">oleh.voytovych@gmail.com</a></p>
+  <p class="lead intro">Systems I designed and built by directing AI coding agents, and run today. Each one is shown as a flow in the same colours, so you can see where AI works, where scripts check and where a person decides.</p>
+  <ul class="legend" aria-label="Colour key">
+    <li class="r-input"><i class="sw"></i>Input</li>
+    <li class="r-ai"><i class="sw"></i>AI understands and drafts</li>
+    <li class="r-script"><i class="sw"></i>Script checks facts and limits</li>
+    <li class="r-person"><i class="sw round"></i>Person approves</li>
+    <li class="r-result"><i class="sw"></i>Result</li>
+  </ul>
+</header>
+
+<main id="main" class="wrap">
+
+<!-- ============ IN TWO MINUTES ============ -->
+<section id="summary" aria-labelledby="h-summary">
+  <p class="eyebrow">In two minutes</p>
+  <h2 id="h-summary">What the systems do</h2>
+  <div class="lead summary-text">
+    <p>As CEO of a cross-border IT outstaffing and recruitment company, I build the systems that run its processes, by directing AI coding agents. A time-tracking and billing platform, agents that log hours and issue invoices, and a CV publishing pipeline run the company's daily work. A company automation server adds document intake, a knowledge base with voice questions, and an AI agent working inside an outside system.</p>
+    <p>In every one, the AI understands and drafts, scripts check facts and limits, and a person approves anything that commits money or reaches a customer.</p>
+  </div>
+
+  <div class="ba" role="list">
+    <div class="ba-row" role="listitem">
+      <div class="ba-label"><strong>Time reporting</strong><span class="chip">Operations</span></div>
+      <div class="bars"><div class="bar before"><span class="sr">Before: </span>15–30 minutes a day per contractor</div><div class="bar after"><span class="sr">After: </span>one command · saves 5–10 hours a month per contractor</div></div>
+    </div>
+    <div class="ba-row" role="listitem">
+      <div class="ba-label"><strong>Monthly invoicing</strong><span class="chip">Finance</span></div>
+      <div class="bars"><div class="bar before"><span class="sr">Before: </span>a multi-day task for a dedicated person</div><div class="bar after"><span class="sr">After: </span>one command · about 10× less time</div></div>
+    </div>
+    <div class="ba-row" role="listitem">
+      <div class="ba-label"><strong>Contractor CV publishing</strong><span class="chip">Recruitment</span></div>
+      <div class="bars"><div class="bar before"><span class="sr">Before: </span>hours per CV</div><div class="bar after"><span class="sr">After: </span>one upload</div></div>
+    </div>
+    <div class="ba-row" role="listitem">
+      <div class="ba-label"><strong>Market and rate research</strong><span class="chip">Management</span></div>
+      <div class="bars"><div class="bar before"><span class="sr">Before: </span>days</div><div class="bar after"><span class="sr">After: </span>minutes</div></div>
+    </div>
+  </div>
+  <p class="note">Before and after, not to scale.</p>
+
+  <nav aria-label="Cases on this page">
+    <ul class="cards">
+      {cases.map((c) => (
+        <li><a class="card" href={c.href}><span class="card-dept">{c.dept}</span><span class="card-title">{c.title}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</section>
+
+<!-- ============ PRODUCTION SYSTEMS ============ -->
+<section id="production" aria-labelledby="h-production">
+  <p class="eyebrow">AI systems in production</p>
+  <h2 id="h-production">Running the company's daily work</h2>
+
+  <Case id="timetotrack" title="TimeToTrack: time tracking, billing and invoicing" depts={['Operations', 'Finance']} year="2025" site={{ href: 'https://timetotrack.online', label: 'timetotrack.online' }}>
+    <p slot="lead">A web platform in the class of Harvest or Toggl, built to serve several client companies at once. Each company's data is separated in the database itself: all 15 tables are protected by row-level security, with role-based permissions and an audit log. Contractors log hours and expenses, managers approve them, and invoices and financial reports are produced from the approved data. It replaced a paid SaaS ($6–8k a year).</p>
+    <p class="tech">Next.js, React, Supabase / Postgres; 650+ automated unit and integration tests; 60 database migrations.</p>
+
+    <div class="shots">
+      <Shot src={tttWeek} alt="Time entries list for a contractor's week, with status and an AI badge on entries logged through Claude" caption="A contractor's week. Tap a number." spots={[
+        { x: 79.6, y: 66.3, text: 'AI badge: the entry was logged through Claude, using the MCP connector.' },
+        { x: 18.4, y: 66.6, text: 'Every entry has a project and a category: development, code review, testing or meetings.' },
+        { x: 34.9, y: 66.3, text: 'The description carries the Jira ticket the work belongs to.' },
+        { x: 67.8, y: 81.6, text: 'Status: draft, then pending until a manager approves, then billed once it is on an invoice.' },
+        { x: 70.2, y: 3.5, text: 'Each company sees only its own data, enforced in the database.' },
+      ]} />
+      <Shot src={tttApprovals} alt="Approvals screen with pending hours grouped by person and project" caption="Managers approve hours before anything is billed." spots={[
+        { x: 26.5, y: 23.5, text: 'Pending hours across people and projects, at a glance.' },
+        { x: 69.4, y: 54, text: 'Approve a person’s whole week at once…' },
+        { x: 83.6, y: 66.2, text: '…or approve or reject each entry.' },
+      ]} />
+      <Shot src={tttInvoices} alt="Invoices list with finalized invoices per client" caption="Invoices are produced from approved hours and expenses." spots={[
+        { x: 22.6, y: 27.2, text: 'One invoice per client per month, built from approved hours and expenses.' },
+        { x: 75.4, y: 44.6, text: 'Each client is billed in its own currency, euro or dollar.' },
+      ]} />
+      <Shot src={tttReport} alt="Financial report for last month: total hours, time revenue, billed expenses and grand total, shown per currency" caption="Financial report: revenue, expenses with markup, each currency shown separately." />
+      <div class="phones">
+        <Shot phone src={tttPhoneApprovals} alt="Phone view of the approval dashboard with pending hours per person" caption="Approvals on a phone." />
+        <Shot phone src={tttPhoneReport} alt="Phone view of the financial report with revenue by project" caption="Financial report on a phone." />
+      </div>
+    </div>
+    <p class="note">All screens show a demo company with made-up people, clients, rates and hours.</p>
+  </Case>
+
+  <Case id="log-hours" title="Hours and invoices through Claude" depts={['Operations', 'Finance']}>
+    <p slot="lead">A custom MCP connector with 12 tools, signed in through OAuth, lets anyone log, correct or analyse time in one sentence to Claude or another AI assistant, acting only with their own permissions. For contractors, an AI agent reads each person's Git and Jira activity and logs their hours. Monthly invoicing runs the same way: one command issues per-contractor and per-client invoices and emails them (Claude Cowork).</p>
+    <Flow label="Logging hours through Claude" steps={[
+      { role: 'input', label: 'One sentence', icon: 'chat', text: 'A contractor asks Claude: “log my hours for yesterday”.' },
+      { role: 'ai', label: 'Claude drafts', icon: 'spark', text: 'Claude reads the person’s Git commits and Jira tickets for that day and drafts entries with project, category and description.' },
+      { role: 'script', label: 'Permissions checked', icon: 'lock', text: 'The connector saves them through the person’s own account: the database lets each person write only their own hours.' },
+      { role: 'person', label: 'Manager approves', icon: 'person', text: 'A manager approves the hours in TimeToTrack.' },
+      { role: 'result', label: 'Invoice', icon: 'invoice', text: 'Approved hours feed the monthly invoices and financial reports.' },
+    ]} />
+    <Chat title="Logging hours through Claude" source="Illustration of the flow, with demo data (not a recorded exchange)" app="Claude" messages={logHours} />
+  </Case>
+
+  <Case id="cv-pipeline" title="Contractor marketplace and CV pipeline" depts={['Recruitment', 'Sales']} year="2025" site={{ href: 'https://utvecklaredirekt.se', label: 'utvecklaredirekt.se' }}>
+    <p slot="lead">A public site where Swedish companies browse available Ukrainian developers. A raw CV goes to Claude, which anonymises it, rewrites it to the house template and publishes the profile to the site through an MCP connector.</p>
+    <p class="tech">React, TypeScript, Airtable, MCP.</p>
+    <Flow label="CV pipeline" steps={[
+      { role: 'input', label: 'Raw CV', icon: 'doc', text: 'A recruiter uploads a contractor’s CV as it is.' },
+      { role: 'ai', label: 'Claude rewrites', icon: 'spark', text: 'Claude anonymises it and rewrites it to the house template: first name and initial, role, level, skills, rate.' },
+      { role: 'result', label: 'Published', icon: 'globe', text: 'The profile is published to the site through an MCP connector.' },
+    ]} />
+    <div class="shots ud">
+      <Shot src={udDesktop} alt="utvecklaredirekt.se: list of available developers with role, level, skills and rate in one format" caption="The public site: every profile in the same house format." />
+      <Shot phone src={udPhone} alt="utvecklaredirekt.se on a phone" caption="On a phone." />
+    </div>
+  </Case>
+</section>
+
+<!-- ============ AUTOMATION LAB ============ -->
+<section id="lab" aria-labelledby="h-lab">
+  <p class="eyebrow">Automation Lab · company automation server</p>
+  <h2 id="h-lab">One server, several departments</h2>
+  <p class="lead">A self-hosted n8n automation server on AWS, which I designed and built by directing AI coding agents. It runs 24/7; users sign in with their own accounts and two-factor authentication. It connects company systems, runs scheduled and on-demand workflows, and uses Claude to read, search and draft; staff can start or build workflows by asking Claude. Tap a part of the diagram to see what it does.</p>
+  <Architecture />
+  <p class="lead">Each case below is a working base. Connecting another system or adding a step turns it into a new process for another department.</p>
+
+  <Case id="intake" title="Document intake" depts={['Finance', 'Admin']}>
+    <p slot="lead">An employee photographs an invoice or uploads a PDF from their phone. Claude turns it into a structured record (supplier, buyer, tax IDs, IBAN, totals, line items); a script checks that the totals add up and marks any mismatch for a person to check. Other documents become searchable text that keeps their original layout.</p>
+    <Flow label="Document intake" steps={[
+      { role: 'input', label: 'Photo or PDF', icon: 'phone', text: 'An employee photographs an invoice or uploads a PDF on a phone page.' },
+      { role: 'ai', label: 'Claude reads', icon: 'spark', text: 'Claude turns it into a structured record: supplier, buyer, tax IDs, IBAN, totals, line items.' },
+      { role: 'script', label: 'Totals checked', icon: 'check', text: 'A script checks that the line items add up to the net, and net plus VAT to the total.' },
+      { role: 'result', label: 'Saved, or marked', icon: 'db', text: 'The record is saved. If the totals don’t add up, it is marked “Check totals” for a person.' },
+    ]}>
+      <Intake slot="visual" />
+    </Flow>
+    <div class="adapt"><b>Can be adapted for:</b>
+      <ul>
+        <li>Supplier invoices: checked invoices go straight into accounting or CRM, ready for payment</li>
+        <li>Expense claims: receipts photographed; amounts and VAT checked against expense limits</li>
+        <li>Contracts: parties, dates and renewal terms saved to CRM or HR, with expiry reminders</li>
+      </ul>
+    </div>
+  </Case>
+
+  <Case id="knowledge" title="Market data → knowledge base" depts={['Recruitment', 'Sales', 'Management']}>
+    <p slot="lead">Started as a pipeline that collects new job postings from DOU and Djinni every day, in several languages, and ranks each against a detailed profile: a local model ranks everything at no cost, and Claude judges only a fixed shortlist of about 120, so cost stays flat as volume grows. Now also a knowledge base: plain-language questions are answered from more than 20,000 postings and project documents, with sources.</p>
+    <p class="tech">Used for: rate and hiring-cost analysis, a market report for a prospective client, a daily digest of matching candidates.</p>
+    <Flow label="A question to the knowledge base" steps={[
+      { role: 'input', label: 'Question', icon: 'chat', text: 'A question in Telegram, in plain language.' },
+      { role: 'ai', label: 'Claude plans', icon: 'filter', text: 'Claude turns it into a search: dates, title words, “with salary only”, or a full list for “how many” questions.' },
+      { role: 'script', label: 'Database counts', icon: 'search', text: 'The database searches by meaning and by keywords and counts exactly. The terms reach it as checked parameters, never as code.' },
+      { role: 'ai', label: 'Claude answers', icon: 'spark', text: 'Claude answers only from what was found, says what it counted, and links every posting. A script checks the answer’s language before it is sent.' },
+      { role: 'result', label: 'Answer + sources', icon: 'chat', text: 'The answer arrives in Telegram with a link to each source.' },
+    ]} />
+    <div class="chats">
+      <Chat title="Counting postings" source="Real exchange, Telegram, 25 November 2026" messages={frontEnd} />
+      <Chat title="Salaries, with the limits stated" source="Real exchange, Telegram, 25 November 2026" messages={seniorQa} />
+    </div>
+    <div class="adapt"><b>Can be adapted for:</b>
+      <ul>
+        <li>Internal helpdesk: answers on policies, procedures and contracts, with the source</li>
+        <li>Sales intelligence: tenders, competitor prices or leads collected and ranked daily</li>
+        <li>Hiring: incoming CVs ranked against open positions, with the reason for each score</li>
+      </ul>
+    </div>
+  </Case>
+
+  <Case id="voice" title="Voice questions and spoken answers" depts={['Sales', 'Support', 'Field teams']}>
+    <p slot="lead">A voice note in Ukrainian or English is transcribed and answered in text from the knowledge base, with sources, followed by a short spoken summary. Speech recognition and the voice run without paid services, and no audio is stored.</p>
+    <Flow label="A voice question" steps={[
+      { role: 'input', label: 'Voice note', icon: 'mic', text: 'A voice note in Telegram, in Ukrainian or English.' },
+      { role: 'ai', label: 'Speech to text', icon: 'spark', text: 'A local speech model transcribes it on the job runner; the audio is fetched at that moment and never stored.' },
+      { role: 'script', label: 'Same search', icon: 'search', text: 'The question goes through the same search and checks as a typed one.' },
+      { role: 'result', label: 'Text + voice', icon: 'speaker', text: 'The answer arrives as text with sources, then as a short spoken summary.' },
+    ]} />
+    <Chat title="A voice question" source="Real exchange, Telegram, 25 November 2026" messages={voice} />
+    <div class="adapt"><b>Can be adapted for:</b>
+      <ul>
+        <li>Hands-free questions: field and warehouse staff or managers ask about stock, orders or procedures and hear the answer</li>
+        <li>Dictated notes: a meeting note or hours spoken in a sentence become a CRM record or time entry after review</li>
+      </ul>
+    </div>
+  </Case>
+
+  <Case id="agent" title="AI agent inside an outside system" depts={['Procurement', 'Sales']} poc>
+    <p slot="lead">Built as a personal proof of concept on a real retailer's live system; the same design applies to company purchasing. Routine work runs as scripts at no cost; the AI agent is called only where judgement is needed. Twice a day, scripts read the retailer's whole promotions catalogue and each user's purchase history and send a personal digest. When a user asks in Telegram ("dinner for four under 400 UAH"), the agent searches the live catalogue and proposes a basket; a script re-checks availability, prices and the budget, and nothing is added until the person approves. Each authorised user works with their own account.</p>
+    <p class="tech">Because scripts prepare the data, the agent's input per call went from 70k → 7k tokens.</p>
+    <Flow label="A request to the agent" steps={[
+      { role: 'input', label: 'Request', icon: 'chat', text: 'A user asks in Telegram, with a budget.' },
+      { role: 'ai', label: 'Agent proposes', icon: 'spark', text: 'The agent searches the live catalogue (search only, it can’t buy) and proposes a basket.' },
+      { role: 'script', label: 'Script re-checks', icon: 'check', text: 'A script re-checks availability, prices and the budget, and builds the list and the total itself.' },
+      { role: 'person', label: 'Person approves', icon: 'person', text: 'Nothing is added until the person presses a button.' },
+      { role: 'result', label: 'Added', icon: 'cart', text: 'The approved items go into the user’s own cart, and the cart is checked afterwards.' },
+    ]} />
+    <Chat title="A basket within a budget" source="Real exchange, Telegram, 25 November 2026 · translated from Ukrainian, store brands removed" messages={agent} />
+    <div class="adapt"><b>Can be adapted for:</b>
+      <ul>
+        <li>Procurement: regular purchases tracked from history; the agent assembles a reorder from approved suppliers within budget, sent after a manager approves</li>
+        <li>Price and stock monitoring: suppliers' prices and availability checked on a schedule; changes flagged and the best option proposed</li>
+        <li>Personal client offers: promotions or stock matched to each client's purchase history; a sales rep approves before anything is sent</li>
+      </ul>
+    </div>
+  </Case>
+</section>
+
+<!-- ============ DESIGN PRINCIPLE ============ -->
+<section id="principle" aria-labelledby="h-principle">
+  <p class="eyebrow">Design principle</p>
+  <h2 id="h-principle">Who does what, in every system</h2>
+  <ol class="principle">
+    <li class="r-ai"><span class="pi"><Icon name="spark" /></span><h3>The AI understands and drafts</h3><p>Reads a document, turns a question into a search, proposes a basket, drafts time entries.</p></li>
+    <li class="r-script"><span class="pi"><Icon name="check" /></span><h3>Scripts check facts and limits</h3><p>Totals add up, prices and budget hold, counts come from the database, permissions come from the database.</p></li>
+    <li class="r-person"><span class="pi"><Icon name="person" /></span><h3>A person approves</h3><p>Anything that commits money or reaches a customer: hours before billing, a basket before it is added, a mismatched invoice.</p></li>
+  </ol>
+</section>
+
+<!-- ============ HOW I BUILD ============ -->
+<section id="build" aria-labelledby="h-build">
+  <p class="eyebrow">How I build with AI</p>
+  <h2 id="h-build">A structured way of working with coding agents</h2>
+  <Flow label="How a change is built" autoplay={false} steps={[
+    { role: 'person', label: 'Spec', icon: 'pen', text: 'Every feature starts as written requirements I approve, and every significant technical choice is recorded with the options and the reason.' },
+    { role: 'ai', label: 'Agents build', icon: 'branch', text: 'Role-based agents in Orca: separate agents research, build, test, review and document, each on the model that fits the job, working in parallel on their own branches.' },
+    { role: 'script', label: 'Tests', icon: 'test', text: 'Automated tests and checks run on every change.' },
+    { role: 'person', label: 'Review', icon: 'eye', text: 'I review every change before it’s merged.' },
+    { role: 'script', label: 'Approval gate', icon: 'lock', text: 'Anything that costs money, touches security or changes a live system waits for my approval, enforced by automated hooks.' },
+    { role: 'result', label: 'Live', icon: 'rocket', text: 'The change goes live.' },
+  ]} />
+  <p class="loop"><b>Learning loop:</b> mistakes found in review become rules and automated checks, so the same mistake is caught automatically from then on.</p>
+</section>
+
+<!-- ============ PROOF OF CONCEPT ============ -->
+<section id="poc" aria-labelledby="h-poc">
+  <p class="eyebrow">Proof of concept &amp; analysis</p>
+  <h2 id="h-poc">Earlier experiments</h2>
+  <div class="poc-grid">
+    <Case id="verification" title="Multi-agent document verification" depts={['Procurement', 'Legal']} poc year="2026">
+      <p slot="lead">Several AI agents split a large public-tender file (Prozorro), each checking its part against a checklist of up to 157 requirements, so long documents are verified without details getting lost in the middle. Not taken into commercial use; it shaped how I split large documents between agents.</p>
+    </Case>
+    <Case id="wind" title="Wind energy investment analysis" depts={[]} year="2025–2026">
+      <p slot="lead">47 candidate sites mapped in QGIS, a tool new to me, and an investment model for a 472 MW / €480M project, with AI as analytical co-pilot.</p>
+    </Case>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-nofacts>
+  <p>Updated {updated}. Screens of TimeToTrack use a demo company with made-up data. Chat replays are real exchanges, shortened and anonymised; the hours-logging chat is an illustration.</p>
+  <p><a href="https://www.linkedin.com/in/oleh-voytovych-06958459" rel="noopener">LinkedIn</a> · <a href="mailto:oleh.voytovych@gmail.com">oleh.voytovych@gmail.com</a></p>
+</footer>
+</div>
+</Base>
+
+<style>
+.top{padding-top:44px;display:grid;gap:10px}
+.headline{font-weight:700;color:var(--navy);font-size:15px;text-transform:uppercase;letter-spacing:.02em}
+.contact{font-size:16px}
+.intro{color:var(--muted)}
+.legend{list-style:none;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:10px 18px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.legend li{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none;background:var(--c)}
+.sw.round{border-radius:50%}
+main.wrap{gap:72px}
+.summary-text{display:grid;gap:12px}
+.ba{display:grid}
+.ba-row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ba-row:first-child{border-top:0}
+.ba-label strong{display:block}
+.ba-label .chip{margin-top:4px;display:inline-block}
+.bars{display:grid;gap:6px;min-width:0}
+.bar{min-height:32px;border-radius:6px;display:flex;align-items:center;padding:4px 10px;font-size:15px;line-height:1.3}
+.bar.before{background:repeating-linear-gradient(135deg,var(--tint-input) 0 8px,transparent 8px 14px);border:1px solid var(--line);color:var(--muted)}
+.bar.after{background:var(--navy);color:var(--surface);font-weight:600;justify-self:start;max-width:100%}
+@media (max-width:640px){.ba-row{grid-template-columns:minmax(0,1fr)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.card{display:grid;gap:4px;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--fg);min-height:44px}
+.card:hover{border-color:var(--navy)}
+.card-dept{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.card-title{font-weight:600;line-height:1.3}
+.shots{display:grid;gap:18px}
+.shots-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.phones{display:flex;flex-wrap:wrap;gap:18px}
+.phones > *{flex:0 1 240px}
+.shots.ud{grid-template-columns:minmax(0,1fr) minmax(0,200px);align-items:start}
+@media (max-width:640px){.shots.ud{grid-template-columns:minmax(0,1fr)}}
+.chats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.principle{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.principle li{background:var(--t);border-top:4px solid var(--c);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.principle h3{color:var(--c);font-size:18px}
+.pi{color:var(--c)}
+.loop{padding:14px 16px;border-left:4px solid var(--gold-fill);background:var(--surface);border-radius:0 10px 10px 0;max-width:70ch}
+.poc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}
+</style>
+
+<script>
+  // Before/after: the "after" bar shrinks from full width to its size once, when it comes into view.
+  const ba = document.querySelector<HTMLElement>('.ba');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ba && !reduce && 'IntersectionObserver' in window && ba.animate) {
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      ba.querySelectorAll<HTMLElement>('.bar.after').forEach((b, k) => {
+        const w = b.getBoundingClientRect().width;
+        const full = (b.parentElement as HTMLElement).getBoundingClientRect().width;
+        b.animate([{ width: `${full}px`, color: 'transparent' }, { width: `${w}px`, color: 'transparent', offset: 0.85 }, { width: `${w}px` }],
+          { duration: 1200, delay: 150 + k * 160, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' });
+      });
+    }, { threshold: 0.35 });
+    io.observe(ba);
+  }
+</script>

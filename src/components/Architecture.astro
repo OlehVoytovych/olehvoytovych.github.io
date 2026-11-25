@@ -1,0 +1,161 @@
+---
+// Clickable server diagram. Without JS: the full list of parts is open below the diagram.
+const parts: [string, string, string][] = [
+  ['staff', 'Staff', 'People start workflows from a web page, from Telegram, or by asking Claude. Staff can also build workflows by asking Claude.'],
+  ['gate', 'Sign-in', 'Every user signs in with their own account and two-factor authentication.'],
+  ['n8n', 'n8n workflows', 'Self-hosted n8n runs 24/7: scheduled and on-demand workflows that connect company systems. Every case below runs here.'],
+  ['kb', 'Knowledge base', 'Postgres with pgvector: search by meaning and by keywords over job postings and project documents.'],
+  ['backup', 'Backups', 'Nightly backups, with a tested restore.'],
+  ['alerts', 'Alerts', 'Failure alerts, so a broken workflow is noticed the same day.'],
+  ['jobs', 'AI jobs', 'Heavier AI steps (reading a document, answering from the knowledge base, speech to text and back) run as short jobs on GitHub Actions. n8n starts them; results come back signed, and n8n checks the signature before using them.'],
+  ['claude', 'Claude', 'Claude reads, searches and drafts. It commits nothing on its own: scripts check, a person approves.'],
+  ['systems', 'Company systems', 'CRM, invoicing, email, messengers: anything with an API or MCP connector.'],
+  ['code', 'Defined as code', 'The whole setup is defined as code (AWS, Terraform), so it can be rebuilt in a company’s own cloud account.'],
+];
+---
+<div class="arch" data-arch>
+  <svg viewBox="0 0 360 492" role="group">
+    <path id="e1" class="edge" d="M180 46 V92" />
+    <path class="edge" d="M180 126 V150" />
+    <path class="edge" d="M150 196 L72 234" />
+    <path id="e4" class="edge" d="M168 196 V234" />
+    <path class="edge" d="M232 196 L288 234" />
+    <path id="e6" class="edge" d="M110 173 H4 V422 H14" />
+    <path id="e7" class="edge" d="M250 173 H356 V422 H346" />
+    <path id="e8" class="edge" d="M205 196 L234 222 V318" />
+    <path id="e9" class="edge" d="M140 362 L110 398" />
+    <g class="pulses" aria-hidden="true">
+      <circle r="3.5" class="pulse"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#e1" /></animateMotion></circle>
+      <circle r="3.5" class="pulse"><animateMotion dur="4s" repeatCount="indefinite" begin="0.6s"><mpath href="#e6" /></animateMotion></circle>
+      <circle r="3.5" class="pulse"><animateMotion dur="4s" repeatCount="indefinite" begin="1.8s"><mpath href="#e7" /></animateMotion></circle>
+      <circle r="3.5" class="pulse"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1s"><mpath href="#e8" /></animateMotion></circle>
+    </g>
+
+    <g class="bound" data-part="code" tabindex="0" role="button">
+      <rect x="12" y="62" width="336" height="236" rx="10" />
+      <text x="22" y="292">AWS · DEFINED AS CODE (TERRAFORM)</text>
+    </g>
+    <g class="an n-input" data-part="staff" tabindex="0" role="button">
+      <rect x="95" y="10" width="170" height="36" rx="18" />
+      <text x="180" y="33" text-anchor="middle">Staff · web, Telegram, Claude</text>
+    </g>
+    <g class="an n-script" data-part="gate" tabindex="0" role="button">
+      <rect x="110" y="92" width="140" height="34" rx="4" />
+      <text x="180" y="114" text-anchor="middle">Own account + 2FA</text>
+    </g>
+    <g class="an n-core" data-part="n8n" tabindex="0" role="button">
+      <rect x="110" y="150" width="140" height="46" rx="8" />
+      <text x="180" y="169" text-anchor="middle">n8n workflows</text>
+      <text class="s" x="180" y="185" text-anchor="middle">runs 24/7</text>
+    </g>
+    <g class="an n-sys" data-part="kb" tabindex="0" role="button">
+      <rect x="22" y="234" width="100" height="44" rx="6" />
+      <text x="72" y="252" text-anchor="middle">Knowledge</text>
+      <text class="s" x="72" y="268" text-anchor="middle">Postgres + pgvector</text>
+    </g>
+    <g class="an n-plain" data-part="backup" tabindex="0" role="button">
+      <rect x="128" y="234" width="100" height="44" rx="6" />
+      <text x="178" y="252" text-anchor="middle">Backups</text>
+      <text class="s" x="178" y="268" text-anchor="middle">nightly, tested</text>
+    </g>
+    <g class="an n-plain" data-part="alerts" tabindex="0" role="button">
+      <rect x="240" y="234" width="98" height="44" rx="6" />
+      <text x="289" y="252" text-anchor="middle">Alerts</text>
+      <text class="s" x="289" y="268" text-anchor="middle">on failure</text>
+    </g>
+    <g class="an n-ai" data-part="jobs" tabindex="0" role="button">
+      <rect x="105" y="318" width="150" height="44" rx="12" />
+      <text x="180" y="336" text-anchor="middle">AI jobs</text>
+      <text class="s" x="180" y="352" text-anchor="middle">GitHub Actions · signed</text>
+    </g>
+    <g class="an n-ai" data-part="claude" tabindex="0" role="button">
+      <rect x="14" y="398" width="156" height="48" rx="12" />
+      <text x="92" y="418" text-anchor="middle">Claude</text>
+      <text class="s" x="92" y="434" text-anchor="middle">reads, searches, drafts</text>
+    </g>
+    <g class="an n-sys" data-part="systems" tabindex="0" role="button">
+      <rect x="190" y="398" width="156" height="48" rx="6" />
+      <text x="268" y="418" text-anchor="middle">Company systems</text>
+      <text class="s" x="268" y="434" text-anchor="middle">CRM, invoicing, email, chat</text>
+    </g>
+    <text x="180" y="478" text-anchor="middle" class="foot">outside services, connected by API or MCP</text>
+  </svg>
+
+  <div class="side">
+    <div class="panel" aria-live="polite" hidden data-panel>
+      <h3 data-panel-h></h3>
+      <p data-panel-p></p>
+    </div>
+    <details class="parts" open data-parts>
+      <summary>All parts as text</summary>
+      <dl>
+        {parts.map(([key, h, p]) => (<div data-key={key}><dt>{h}</dt><dd>{p}</dd></div>))}
+      </dl>
+    </details>
+  </div>
+</div>
+
+<style>
+.arch{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.arch{grid-template-columns:minmax(0,1fr)} .arch svg{max-width:420px;margin:0 auto}}
+svg{width:100%;height:auto;display:block}
+.an rect{stroke-width:1.6}
+.an text,.bound text,.foot{font-family:var(--body)}
+.an text{font-size:12.5px;fill:var(--fg)}
+.an text.s{font-size:11px;fill:var(--muted)}
+.an,.bound{cursor:pointer}
+.an:focus,.bound:focus{outline:none}
+.an:focus-visible rect,.an.is-active rect{stroke-width:3}
+.n-input rect{fill:var(--tint-input);stroke:var(--input)}
+.n-script rect{fill:var(--tint-script);stroke:var(--script)}
+.n-ai rect{fill:var(--tint-ai);stroke:var(--ai)}
+.n-core rect{fill:var(--navy);stroke:var(--navy)}
+.n-core text{fill:var(--surface);font-weight:700}.n-core text.s{fill:var(--surface);opacity:.85;font-weight:400}
+.n-sys rect{fill:var(--surface);stroke:var(--navy)}
+.n-plain rect{fill:var(--surface);stroke:var(--line)}
+.edge{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.6}
+.pulse{fill:var(--ai)}
+.bound rect{fill:none;stroke:var(--navy);stroke-width:1.4;stroke-dasharray:5 4}
+.bound text{font-size:11px;font-weight:700;fill:var(--navy)}
+.bound.is-active rect,.bound:focus-visible rect{stroke-width:2.6}
+.foot{font-size:11px;fill:var(--muted)}
+.side{display:grid;gap:12px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:8px;min-height:150px}
+.panel[hidden]{display:none}
+.panel h3{color:var(--navy)}
+.parts{font-size:15px}
+.parts summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
+.parts dl{margin:0;display:grid;gap:6px}
+.parts dt{font-weight:700;display:inline}
+.parts dt::after{content:": "}
+.parts dd{display:inline;margin:0}
+@media (prefers-reduced-motion:reduce){.pulses{display:none}}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-arch]').forEach((arch) => {
+    const panel = arch.querySelector<HTMLElement>('[data-panel]')!;
+    const ph = arch.querySelector<HTMLElement>('[data-panel-h]')!;
+    const pp = arch.querySelector<HTMLElement>('[data-panel-p]')!;
+    const details = arch.querySelector<HTMLDetailsElement>('[data-parts]')!;
+    const text = new Map([...details.querySelectorAll<HTMLElement>('[data-key]')].map((d) =>
+      [d.dataset.key!, [d.querySelector('dt')!.textContent!, d.querySelector('dd')!.textContent!]])) ;
+    const els = arch.querySelectorAll<SVGGElement>('[data-part]');
+    const show = (key: string) => {
+      els.forEach((e) => e.classList.toggle('is-active', e.dataset.part === key));
+      const [h, p] = text.get(key)!; ph.textContent = h; pp.textContent = p;
+    };
+    panel.hidden = false; details.open = false;
+    els.forEach((e) => {
+      e.addEventListener('click', (ev) => { ev.stopPropagation(); show(e.dataset.part!); });
+      e.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(e.dataset.part!); } });
+    });
+    show('n8n');
+    // moving dots run only while the diagram is on screen
+    const svg = arch.querySelector('svg')!;
+    svg.pauseAnimations();
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver((es) => { es[0].isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations(); }).observe(svg);
+    }
+  });
+</script>
