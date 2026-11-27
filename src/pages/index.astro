@@ -219,7 +219,7 @@ const cases = [
   </Case>
 
   <Case id="agent" title="AI agent inside an outside system" depts={['Procurement', 'Sales']} poc>
-    <p slot="lead">A personal proof of concept on a real retailer's live system; the same design applies to company purchasing. Scripts do the routine work at no cost, including a twice-daily personal digest built from the promotions catalogue and each user's purchase history; the AI agent is called only where judgement is needed. When a user asks in Telegram ("fika for a team of 8 under 1000 UAH, one colleague gluten-free"), the agent proposes a basket from the live catalogue, a script re-checks availability, prices and the budget, and nothing goes into the user's own cart until they approve.</p>
+    <p slot="lead">A personal proof of concept on a real retailer's live system; the same design applies to company purchasing. Scripts do the routine work at no cost, including a twice-daily personal digest built from the promotions catalogue and each user's purchase history; the AI agent is called only where judgement is needed. When a user asks in Telegram ("fika (a team coffee break) for 8 under 1000 UAH, one colleague gluten-free"), the agent proposes a basket from the live catalogue, a script re-checks availability, prices and the budget, and nothing goes into the user's own cart until they approve.</p>
     <p class="tech">Because scripts prepare the data, the agent's input per call went from 70k → 7k tokens.</p>
     <Flow label="A request to the agent" steps={[
       { role: 'input', label: 'Request', icon: 'chat', text: 'A user asks in Telegram, with a budget.' },
@@ -228,7 +228,8 @@ const cases = [
       { role: 'person', label: 'Person approves', icon: 'person', text: 'Nothing is added until the person presses a button.' },
       { role: 'result', label: 'Added', icon: 'cart', text: 'The approved items go into the user’s own cart, and the cart is checked afterwards.' },
     ]} />
-    <Chat title="A team fika within a budget" source="Real exchange, Telegram, 26 November 2026 · translated from Ukrainian, brand names removed, one sentence cut (…)" messages={agent} />
+    <Chat title="A team fika within a budget" source="Real exchange, Telegram, 26 November 2026 · bot’s replies translated from Ukrainian, brand names removed, one sentence cut (…)" messages={agent} />
+    <p class="note">The list and the total are built by a script, not the AI: items that don’t fit the budget are dropped, even when the AI suggested them.</p>
     <div class="adapt"><b>Can be adapted for:</b>
       <ul>
         <li>Procurement: regular purchases tracked from history; the agent assembles a reorder from approved suppliers within budget, sent after a manager approves</li>

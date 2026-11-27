@@ -12,7 +12,7 @@ export const FACTS = [
   { text: '12 tools', source: 'CV p2, TimeToTrack MCP connector' },
   { text: 'about 120', source: 'CV p3, market data shortlist' },
   { text: 'more than 20,000', source: 'CV p3, knowledge base postings' },
-  { text: 'a team of 8 under 1000 UAH', source: 'CV p3, agent example request (quoted)' },
+  { text: 'for 8 under 1000 UAH', source: 'CV p3, agent example request (quoted)' },
   { text: '70k → 7k', source: 'brief 9.0: agent tokens per call, shown so it is not confused with invoicing 10×' },
   { text: '157 requirements', source: 'CV p2, document verification POC' },
   { text: '47 candidate sites', source: 'CV p2, wind analysis' },
