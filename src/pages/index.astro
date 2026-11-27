@@ -9,7 +9,7 @@ import Shot from '../components/Shot.astro';
 import Architecture from '../components/Architecture.astro';
 import Intake from '../components/Intake.astro';
 import Icon from '../components/Icon.astro';
-import { frontEnd, seniorQa, voice, agent, logHours } from '../data/replays';
+import { seniorQa, voice, agent, logHours } from '../data/replays';
 
 import tttWeek from '../assets/ttt/desktop_time-list.png';
 import tttApprovals from '../assets/ttt/desktop_approvals.png';
@@ -20,7 +20,7 @@ import tttPhoneReport from '../assets/ttt/mobile_report-financial.png';
 import udDesktop from '../assets/ud/desktop_home.png';
 import udPhone from '../assets/ud/mobile_home.png';
 
-const updated = '25 November 2026';
+const updated = '27 November 2026';
 const cases = [
   { href: '#timetotrack', dept: 'Operations · Finance', title: 'Time tracking, billing and invoicing platform' },
   { href: '#log-hours', dept: 'Operations', title: 'Hours logged from Git and Jira in one sentence' },
@@ -59,8 +59,7 @@ const cases = [
   <p class="eyebrow">In two minutes</p>
   <h2 id="h-summary">What the systems do</h2>
   <div class="lead summary-text">
-    <p>As CEO of a cross-border IT outstaffing and recruitment company, I build the systems that run its processes, by directing AI coding agents. A time-tracking and billing platform, agents that log hours and issue invoices, and a CV publishing pipeline run the company's daily work. A company automation server adds document intake, a knowledge base with voice questions, and an AI agent working inside an outside system.</p>
-    <p>In every one, the AI understands and drafts, scripts check facts and limits, and a person approves anything that commits money or reaches a customer.</p>
+    <p>As CEO of a cross-border IT outstaffing and recruitment company, I build the systems that run its processes. A time-tracking and billing platform, agents that log hours and issue invoices, and a CV publishing pipeline run the company's daily work. A company automation server adds document intake, a knowledge base with voice questions, and an AI agent working inside an outside system.</p>
   </div>
 
   <div class="ba" role="list">
@@ -101,7 +100,8 @@ const cases = [
     <p slot="lead">A web platform in the class of Harvest or Toggl, built to serve several client companies at once. Each company's data is separated in the database itself: all 15 tables are protected by row-level security, with role-based permissions and an audit log. Contractors log hours and expenses, managers approve them, and invoices and financial reports are produced from the approved data. It replaced a paid SaaS ($6–8k a year).</p>
     <p class="tech">Next.js, React, Supabase / Postgres; 650+ automated unit and integration tests; 60 database migrations.</p>
 
-    <div class="shots">
+    <p class="swipe-hint">Swipe for more screens →</p>
+    <div class="shots swipe">
       <Shot src={tttWeek} alt="Time entries list for a contractor's week, with status and an AI badge on entries logged through Claude" caption="A contractor's week. Tap a number." spots={[
         { x: 79.6, y: 66.3, text: 'AI badge: the entry was logged through Claude, using the MCP connector.' },
         { x: 18.4, y: 66.6, text: 'Every entry has a project and a category: development, code review, testing or meetings.' },
@@ -147,7 +147,7 @@ const cases = [
       { role: 'ai', label: 'Claude rewrites', icon: 'spark', text: 'Claude anonymises it and rewrites it to the house template: first name and initial, role, level, skills, rate.' },
       { role: 'result', label: 'Published', icon: 'globe', text: 'The profile is published to the site through an MCP connector.' },
     ]} />
-    <div class="shots ud">
+    <div class="shots ud swipe">
       <Shot src={udDesktop} alt="utvecklaredirekt.se: list of available developers with role, level, skills and rate in one format" caption="The public site: every profile in the same house format." />
       <Shot phone src={udPhone} alt="utvecklaredirekt.se on a phone" caption="On a phone." />
     </div>
@@ -158,7 +158,7 @@ const cases = [
 <section id="lab" aria-labelledby="h-lab">
   <p class="eyebrow">Automation Lab · company automation server</p>
   <h2 id="h-lab">One server, several departments</h2>
-  <p class="lead">A self-hosted n8n automation server on AWS, which I designed and built by directing AI coding agents. It runs 24/7; users sign in with their own accounts and two-factor authentication. It connects company systems, runs scheduled and on-demand workflows, and uses Claude to read, search and draft; staff can start or build workflows by asking Claude. Tap a part of the diagram to see what it does.</p>
+  <p class="lead">A self-hosted n8n automation server on AWS. It runs 24/7; users sign in with their own accounts and two-factor authentication. It connects company systems, runs scheduled and on-demand workflows, and uses Claude to read, search and draft; staff can start or build workflows by asking Claude. Tap a part of the diagram to see what it does.</p>
   <Architecture />
   <p class="lead">Each case below is a working base. Connecting another system or adding a step turns it into a new process for another department.</p>
 
@@ -191,10 +191,7 @@ const cases = [
       { role: 'ai', label: 'Claude answers', icon: 'spark', text: 'Claude answers only from what was found, says what it counted, and links every posting. A script checks the answer’s language before it is sent.' },
       { role: 'result', label: 'Answer + sources', icon: 'chat', text: 'The answer arrives in Telegram with a link to each source.' },
     ]} />
-    <div class="chats">
-      <Chat title="Counting postings" source="Real exchange, Telegram, 25 November 2026" messages={frontEnd} />
-      <Chat title="Salaries, with the limits stated" source="Real exchange, Telegram, 25 November 2026" messages={seniorQa} />
-    </div>
+    <Chat title="Salaries, with the limits stated" source="Real exchange, Telegram, 25 November 2026" messages={seniorQa} />
     <div class="adapt"><b>Can be adapted for:</b>
       <ul>
         <li>Internal helpdesk: answers on policies, procedures and contracts, with the source</li>
@@ -222,7 +219,7 @@ const cases = [
   </Case>
 
   <Case id="agent" title="AI agent inside an outside system" depts={['Procurement', 'Sales']} poc>
-    <p slot="lead">Built as a personal proof of concept on a real retailer's live system; the same design applies to company purchasing. Routine work runs as scripts at no cost; the AI agent is called only where judgement is needed. Twice a day, scripts read the retailer's whole promotions catalogue and each user's purchase history and send a personal digest. When a user asks in Telegram ("dinner for four under 400 UAH"), the agent searches the live catalogue and proposes a basket; a script re-checks availability, prices and the budget, and nothing is added until the person approves. Each authorised user works with their own account.</p>
+    <p slot="lead">A personal proof of concept on a real retailer's live system; the same design applies to company purchasing. Scripts do the routine work at no cost, including a twice-daily personal digest built from the promotions catalogue and each user's purchase history; the AI agent is called only where judgement is needed. When a user asks in Telegram ("fika for a team of 8 under 1000 UAH, one colleague gluten-free"), the agent proposes a basket from the live catalogue, a script re-checks availability, prices and the budget, and nothing goes into the user's own cart until they approve.</p>
     <p class="tech">Because scripts prepare the data, the agent's input per call went from 70k → 7k tokens.</p>
     <Flow label="A request to the agent" steps={[
       { role: 'input', label: 'Request', icon: 'chat', text: 'A user asks in Telegram, with a budget.' },
@@ -231,7 +228,7 @@ const cases = [
       { role: 'person', label: 'Person approves', icon: 'person', text: 'Nothing is added until the person presses a button.' },
       { role: 'result', label: 'Added', icon: 'cart', text: 'The approved items go into the user’s own cart, and the cart is checked afterwards.' },
     ]} />
-    <Chat title="A basket within a budget" source="Real exchange, Telegram, 25 November 2026 · translated from Ukrainian, store brands removed" messages={agent} />
+    <Chat title="A team fika within a budget" source="Real exchange, Telegram, 26 November 2026 · translated from Ukrainian, brand names removed, one sentence cut (…)" messages={agent} />
     <div class="adapt"><b>Can be adapted for:</b>
       <ul>
         <li>Procurement: regular purchases tracked from history; the agent assembles a reorder from approved suppliers within budget, sent after a manager approves</li>
@@ -276,8 +273,8 @@ const cases = [
     <Case id="verification" title="Multi-agent document verification" depts={['Procurement', 'Legal']} poc year="2026">
       <p slot="lead">Several AI agents split a large public-tender file (Prozorro), each checking its part against a checklist of up to 157 requirements, so long documents are verified without details getting lost in the middle. Not taken into commercial use; it shaped how I split large documents between agents.</p>
     </Case>
-    <Case id="wind" title="Wind energy investment analysis" depts={[]} year="2025–2026">
-      <p slot="lead">47 candidate sites mapped in QGIS, a tool new to me, and an investment model for a 472 MW / €480M project, with AI as analytical co-pilot.</p>
+    <Case id="wind" title="Wind energy investment analysis" depts={[]} poc year="2025–2026">
+      <p slot="lead">47 candidate sites mapped in QGIS, a tool new to me, with AI as analytical co-pilot. The analysis fed an investment model for a 472 MW / €480M project.</p>
     </Case>
   </div>
 </section>
@@ -323,7 +320,7 @@ main.wrap{gap:72px}
 .bar.after{background:var(--navy);color:var(--surface);font-weight:600;justify-self:start;max-width:100%}
 @media (max-width:640px){.ba-row{grid-template-columns:minmax(0,1fr)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.cards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.cards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
 .card{display:grid;gap:4px;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--fg);min-height:44px}
 .card:hover{border-color:var(--navy)}
 .card-dept{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
@@ -334,6 +331,14 @@ main.wrap{gap:72px}
 .phones > *{flex:0 1 240px}
 .shots.ud{grid-template-columns:minmax(0,1fr) minmax(0,200px);align-items:start}
 @media (max-width:640px){.shots.ud{grid-template-columns:minmax(0,1fr)}}
+.swipe-hint{display:none;font-size:14px;color:var(--muted);margin:0}
+@media (max-width:640px){
+  .swipe-hint{display:block}
+  .shots.swipe{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:8px;align-items:flex-start}
+  .shots.swipe .phones{display:contents}
+  .shots.swipe > :global(*), .shots.swipe .phones > :global(*){flex:0 0 88%;scroll-snap-align:start;min-width:0}
+  .shots.swipe .phones > :global(*), .shots.ud.swipe > :global(:last-child){flex-basis:62%}
+}
 .chats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .principle{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .principle li{background:var(--t);border-top:4px solid var(--c);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}

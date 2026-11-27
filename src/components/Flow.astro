@@ -1,5 +1,6 @@
 ---
-// Shared flow stepper. Without JS (or with reduced motion) every step is shown, complete.
+// Shared flow stepper. The step text sits in a <details> ("Show steps"), so it reads without JS and in plain text;
+// with JS, one line under the diagram shows the current step.
 // A slot named "visual" can hold a picture that reacts to the step (class stage-N on [data-stage]).
 import Icon from './Icon.astro';
 export type Role = 'input' | 'ai' | 'script' | 'person' | 'result';
@@ -17,11 +18,15 @@ const who: Record<Role, string> = { input: 'Input', ai: 'AI', script: 'Script', 
     ))}
   </ol>
   <slot name="visual" />
-  <ol class="steps">
-    {steps.map((s) => (
-      <li class={`r-${s.role}`}><span><span class="who">{who[s.role]}.</span> <Fragment set:html={s.text} /></span></li>
-    ))}
-  </ol>
+  <p class="now" data-now hidden></p>
+  <details class="more-steps">
+    <summary>Show steps</summary>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li class={`r-${s.role}`}><span><span class="who">{who[s.role]}.</span> <Fragment set:html={s.text} /></span></li>
+      ))}
+    </ol>
+  </details>
   <div class="controls" hidden>
     <button class="btn primary" type="button" data-play>▶ Play</button>
     <button class="btn" type="button" data-prev aria-label="Step back">←</button>
@@ -46,7 +51,12 @@ const who: Record<Role, string> = { input: 'Input', ai: 'AI', script: 'Script', 
 .node.is-active .dot{transform:scale(1.12);box-shadow:0 0 0 5px var(--t)}
 .node.is-todo .dot{opacity:.35}
 .node.is-todo .lbl{color:var(--muted)}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
+.now{margin:0;padding:10px 12px;border-left:4px solid var(--c);background:var(--t);border-radius:0 8px 8px 0;min-height:3em}
+.now[hidden]{display:none}
+.now .who{margin-right:4px}
+.more-steps summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);min-height:44px;display:flex;align-items:center;width:max-content}
+.more-steps summary:hover{color:var(--fg)}
+.steps{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:8px;transition:background .3s,opacity .3s}
 .steps li::before{counter-increment:s;content:counter(s);width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--t);color:var(--c)}
 .steps li.is-active{background:var(--t)}
@@ -67,6 +77,8 @@ const who: Record<Role, string> = { input: 'Input', ai: 'AI', script: 'Script', 
     const count = flow.querySelector<HTMLElement>('[data-count]')!;
     const track = flow.querySelector<HTMLElement>('.track')!;
     const stage = flow.querySelector<HTMLElement>('[data-stage]');
+    const now = flow.querySelector<HTMLElement>('[data-now]')!;
+    now.hidden = false;
     flow.querySelector<HTMLElement>('.controls')!.hidden = false;
     let i = last;
     let timer: number | undefined;
@@ -78,6 +90,8 @@ const who: Record<Role, string> = { input: 'Input', ai: 'AI', script: 'Script', 
       }));
       track.style.setProperty('--p', String(last ? i / last : 1));
       if (stage) stage.dataset.stage = String(i);
+      now.className = `now ${steps[i].className.split(' ').find((c) => c.startsWith('r-')) ?? ''}`;
+      now.innerHTML = steps[i].innerHTML;
       count.textContent = `Step ${i + 1} of ${steps.length}`;
     };
     const stop = () => { clearInterval(timer); timer = undefined; };
